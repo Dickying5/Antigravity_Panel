@@ -1,0 +1,16 @@
+{
+  "name": "antigravity-panel",
+  "version": "0.1.5",
+  "private": true,
+  "description": "Lightweight tray account switcher & quota panel for Antigravity",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "npm run build:installer",
+    "build:installer": "powershell.exe -NoProfile -File scripts/build-installer.ps1",
+    "build:exe": "powershell.exe -NoProfile -File scripts/publish-exe.ps1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0"
+  }
+}

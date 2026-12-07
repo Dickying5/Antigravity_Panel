@@ -1,0 +1,6 @@
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/Geist-400.woff2') format('woff2'); }
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/Geist-500.woff2') format('woff2'); }
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 600; font-display: swap; src: url('./assets/fonts/Geist-600.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('./assets/fonts/GeistMono-400.woff2') format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('./assets/fonts/GeistMono-500.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans SC'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('./assets/fonts/NotoSansSC-UI.woff2') format('woff2'); }

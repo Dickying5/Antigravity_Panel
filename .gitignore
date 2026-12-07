@@ -1,0 +1,15 @@
+/node_modules/
+/src-tauri/target/
+/dist/
+/*.exe
+/*.lnk
+/*.exe.WebView2/
+/.publish-*.tmp
+/*.TMP
+/*.tmp
+.env
+.env.*
+*.dpapi
+*.pfx
+*.key
+.agy-accounts/

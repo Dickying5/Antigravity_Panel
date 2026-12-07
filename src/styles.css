@@ -1,0 +1,1077 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+html,
+body {
+  color-scheme: dark;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  overflow: hidden;
+  font-family: 'Geist', 'Inter', system-ui, -apple-system, sans-serif;
+  color: #EDEDED;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+html:lang(zh-CN),
+html:lang(zh-CN) body {
+  font-family: 'Geist', 'Noto Sans SC', 'Microsoft YaHei UI', system-ui, sans-serif;
+}
+
+html:lang(zh-CN) :is(.metrics, .set-input, .mi-val) {
+  font-family: 'Geist Mono', 'Noto Sans SC', 'Microsoft YaHei UI', monospace;
+}
+
+.stage {
+  /* Keep in sync with TOAST_LANE_HEIGHT; the panel must not reflow on a notification. */
+  --toast-lane-height: 58px;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  padding-top: var(--toast-lane-height);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  background: transparent;
+}
+
+/* Shared liquid glass: tight 14px Snell meniscus refraction, seamless blur frost, and cohesive tone. */
+.glass-surface {
+  --glass-radius: 28px;
+  --glass-frost-depth: 16px;
+  --glass-filter: url(#apple-liquid-glass);
+  border-radius: var(--glass-radius);
+  overflow: hidden;
+  isolation: isolate;
+  background: rgba(6, 6, 8, 0.24);
+}
+
+.panel {
+  position: relative;
+  width: min(360px, 100%);
+  min-height: 0;
+  /* Native sizing leaves 32px unused below the list. Keep that space flexible:
+     a short WebView viewport must spend it before cutting into the last card. */
+  padding: 10px 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Layer -3: Real desktop pixels bent sharply by Snell's Law meniscus + RGB prism dispersion.
+   On pure white backdrops (--glass-light -> 1), optical brightness/contrast attenuation keeps
+   dark text & colors vivid while rolling blinding white into sleek smoked obsidian crystal. */
+.liquid-refract-layer {
+  --gl: var(--glass-light, 0);
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  border-radius: inherit;
+  filter: var(--glass-filter) brightness(calc(1 - 0.50 * var(--gl))) contrast(calc(1 + 0.24 * var(--gl)));
+  pointer-events: none;
+}
+
+.liquid-backdrop-img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 360px;
+  display: block;
+  pointer-events: none;
+}
+
+/* Layer -2a: Unified smoked-crystal tint carrying 100% of the smooth tone transition. */
+.liquid-tint-rim {
+  --gl: var(--glass-light, 0);
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: radial-gradient(
+    118% 114% at 50% 50%,
+    rgba(7, 7, 10, calc(0.82 + 0.05 * var(--gl))) 0%,
+    rgba(7, 7, 10, calc(0.78 + 0.06 * var(--gl))) 72%,
+    rgba(7, 7, 10, calc(0.62 + 0.10 * var(--gl))) 91%,
+    rgba(7, 7, 10, calc(0.42 + 0.14 * var(--gl))) 100%
+  );
+  pointer-events: none;
+}
+
+/* Layer -2b: Pure blur-only frost (transparent background = zero rectangular color seam). */
+.liquid-core-frost {
+  --frost-1: calc(var(--glass-frost-depth) * 0.25);
+  --frost-2: calc(var(--glass-frost-depth) * 0.55);
+  --frost-3: calc(var(--glass-frost-depth) * 0.80);
+  --frost-fade:
+    transparent 0,
+    rgba(0, 0, 0, 0.12) var(--frost-1),
+    rgba(0, 0, 0, 0.48) var(--frost-2),
+    rgba(0, 0, 0, 0.84) var(--frost-3),
+    #000 var(--glass-frost-depth),
+    #000 calc(100% - var(--glass-frost-depth)),
+    rgba(0, 0, 0, 0.84) calc(100% - var(--frost-3)),
+    rgba(0, 0, 0, 0.48) calc(100% - var(--frost-2)),
+    rgba(0, 0, 0, 0.12) calc(100% - var(--frost-1)),
+    transparent 100%;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  background: transparent;
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  mask-image: linear-gradient(90deg, var(--frost-fade)), linear-gradient(180deg, var(--frost-fade));
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* Whisper-soft directional corner catchlight — no visible white wireframe stroke. */
+.glass-surface::before {
+  --gl: var(--glass-light, 0);
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    142deg,
+    rgba(255, 255, 255, calc(0.18 - 0.08 * var(--gl))) 0%,
+    rgba(255, 255, 255, calc(0.04 - 0.02 * var(--gl))) 18%,
+    transparent 42%,
+    transparent 68%,
+    rgba(255, 255, 255, calc(0.10 - 0.05 * var(--gl))) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 24;
+}
+
+/* Subtle dark outer hairline only on very bright/white desktops. */
+.glass-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, calc(0.26 * var(--glass-light, 0)));
+  pointer-events: none;
+  z-index: 25;
+}
+
+.glows {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.board-glow {
+  position: absolute;
+  left: -150px;
+  width: 440px;
+  height: 300px;
+  transform-origin: 210px 150px;
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+
+.board-glow.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.glows.is-offline .board-glow,
+.glows.is-offscreen .board-glow {
+  visibility: hidden;
+  transition: none;
+}
+
+/* Header */
+.header {
+  --brand-shift: -5px;
+  position: relative;
+  height: 40px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+
+.header-glow-center {
+  position: absolute;
+  left: calc(50% + var(--brand-shift));
+  top: 61%;
+  width: 252px;
+  height: 82px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.13),
+    rgba(255, 255, 255, 0.046) 46%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.header-glow-right {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  width: 64px;
+  height: 56px;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 255, 255, 0.095),
+    rgba(255, 255, 255, 0.03) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  transform: translateX(var(--brand-shift));
+}
+
+.brand-logo {
+  width: 22px;
+  height: 22px;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: #EDEDED;
+  line-height: 1;
+}
+
+.ib {
+  position: absolute;
+  right: 2px;
+  top: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #EDEDED;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.ib:hover {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.12), transparent);
+}
+
+.ib:focus-visible {
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.16), transparent);
+}
+
+/* Account cards: at most three 84px rows with two 8px gaps. */
+.accounts {
+  position: relative;
+  flex: none;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 268px;
+  overflow: clip;
+  scrollbar-width: none;
+  overscroll-behavior-y: contain;
+}
+
+.accounts.is-scrollable {
+  flex: 0 1 auto;
+  overflow: hidden auto;
+  padding-right: 4px;
+}
+
+.accounts::-webkit-scrollbar {
+  display: none;
+}
+
+.accounts.is-scrollable .card {
+  content-visibility: auto;
+  contain-intrinsic-block-size: 84px;
+}
+
+.empty-card {
+  flex: none;
+  width: 100%;
+  height: 84px;
+  border-radius: 22px;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.025);
+  color: #A6A6A6;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.empty-card:hover {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #FFFFFF;
+}
+
+.card {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  column-gap: 14px;
+  width: 100%;
+  height: 84px;
+  padding: 13px 16px 12px 14px;
+  border-radius: 22px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.card.is-active {
+  cursor: default;
+}
+
+.card:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body.kb-nav .card:focus-visible {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+/* 24x24 Wave Orb */
+.orb {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #141414;
+  opacity: 0.78;
+  transition: opacity 0.4s ease, background 0.4s ease;
+}
+
+.card.is-active .orb {
+  background: #1C1C1E;
+  opacity: 1;
+}
+
+.orb svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.orb .w1 {
+  animation: wave 3.8s linear infinite;
+}
+
+.orb .w2 {
+  animation: wave 2.6s linear infinite reverse;
+}
+
+.orb .w3 {
+  animation: wave 1.9s linear infinite;
+}
+
+.orb:not(.is-running) svg {
+  animation-play-state: paused;
+}
+
+.orb.is-running svg {
+  will-change: transform;
+}
+
+.orb-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  transition: box-shadow 0.4s ease;
+  pointer-events: none;
+}
+
+.card.is-active .orb-ring {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+}
+
+.card-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.email {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #A6A6A6;
+  transition: color 0.4s ease;
+  min-width: 0;
+}
+
+.card.is-active .email {
+  color: #FFFFFF;
+}
+
+.email-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 30px 50px;
+  column-gap: 8px;
+  row-gap: 6px;
+  align-items: center;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  line-height: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.m-label {
+  letter-spacing: 0.04em;
+  color: #7A7A7A;
+  transition: color 0.4s ease;
+}
+
+.card.is-active .m-label {
+  color: #8A8A8A;
+}
+
+.m-track {
+  height: 2px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.m-fill {
+  display: block;
+  height: 2px;
+  width: 0%;
+  background: #5A5A5A;
+  transition: width 0.6s ease, background 0.4s ease;
+}
+
+.m-val {
+  text-align: right;
+  color: #8A8A8A;
+  transition: color 0.4s ease;
+}
+
+.m-meta {
+  text-align: right;
+  color: #7A7A7A;
+  transition: color 0.4s ease;
+}
+
+.card.is-active .m-meta {
+  color: #8A8A8A;
+}
+
+/* "⋯" Popover Menu */
+.menu {
+  --glass-radius: 17px;
+  position: absolute;
+  /* Float above the panel's top edge; leave the ellipsis uncovered on the right. */
+  top: calc(var(--toast-lane-height) - 20px);
+  right: 56px;
+  width: min(200px, calc(100% - 68px));
+  padding: 6px;
+  background: linear-gradient(160deg, rgba(33, 33, 39, 0.93), rgba(14, 14, 18, 0.94) 80%);
+  backdrop-filter: blur(14px) saturate(115%);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.56);
+  display: flex;
+  flex-direction: column;
+  animation: rise 0.16s ease-out both;
+  z-index: 20;
+}
+
+.stage:has(.toast:not([hidden])) .menu {
+  top: var(--toast-lane-height);
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.mi {
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #EDEDED;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.mi:hover,
+.mi:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mi-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mi-val {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: #8A8A8A;
+}
+
+.menu-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Sheets */
+.sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 28px;
+  /* This replaces the account content, not the glass underneath it. */
+  background: radial-gradient(ellipse 165px 52px at 35% 0%, rgba(255, 255, 255, 0.08), transparent);
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 14px;
+  z-index: 30;
+  animation: rise 0.16s ease-out both;
+}
+
+.sheet[hidden] {
+  display: none;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30px;
+  flex: none;
+  margin-bottom: 8px;
+}
+
+.sheet-title {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #EDEDED;
+  letter-spacing: -0.01em;
+}
+
+.sheet-close {
+  border: 0;
+  border-radius: 9px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #EDEDED;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.sheet-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.manage-top-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin-bottom: 8px;
+  flex: none;
+}
+
+.add-account-bar {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: radial-gradient(ellipse at 42% 98%, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.035) 78%);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.add-account-bar:hover,
+.add-account-bar:focus-visible {
+  background-color: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.relogin-bar {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #D6D6D6;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.relogin-bar:hover,
+.relogin-bar:focus-visible {
+  border-color: rgba(255, 255, 255, 0.19);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+}
+
+.sheet-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sheet-body::-webkit-scrollbar {
+  display: none;
+}
+
+.manage-list {
+  min-height: 0;
+  gap: 4px;
+  overscroll-behavior-y: contain;
+}
+
+.manage-list:not(.is-scrollable) {
+  overflow: clip;
+}
+
+:is(.accounts, .manage-list).is-scrollable {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+}
+
+:is(.accounts, .manage-list).is-scrollable::-webkit-scrollbar {
+  display: block;
+  width: 4px;
+  background: transparent;
+}
+
+:is(.accounts, .manage-list).is-scrollable::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:is(.accounts, .manage-list).is-scrollable::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.24);
+  border-radius: 99px;
+}
+
+:is(.accounts, .manage-list).is-scrollable::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.42);
+}
+
+:is(.accounts, .manage-list).is-scrollable::-webkit-scrollbar-button {
+  display: none;
+  height: 0;
+}
+
+.manage-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  flex: none;
+  min-height: 43px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.manage-account-button {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: radial-gradient(ellipse 100px 28px at 0% 50%,
+    color-mix(in srgb, var(--row-color) 11%, transparent), transparent 100%);
+  text-align: left;
+  color: #DDDDE1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.manage-account-button:hover,
+.manage-account-button:focus-visible,
+.manage-account-button[aria-expanded="true"] {
+  border-color: rgba(255, 255, 255, 0.19);
+  background-color: rgba(255, 255, 255, 0.035);
+}
+
+.manage-color-swatch {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--swatch);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--swatch) 38%, transparent);
+}
+
+.manage-email {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.manage-color-label,
+.manage-remove {
+  color: #A5A5AD;
+  font-size: 11px;
+}
+
+.manage-remove {
+  padding: 5px 6px 5px 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.manage-remove:hover,
+.manage-remove:focus-visible {
+  color: #F19287;
+}
+
+.manage-palette {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 5px 7px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.manage-color-choice {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #B6B6BF;
+  background: transparent;
+  cursor: pointer;
+}
+
+.manage-color-choice.auto {
+  width: auto;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.manage-color-choice .manage-color-swatch {
+  width: 12px;
+  height: 12px;
+}
+
+.manage-color-choice:hover,
+.manage-color-choice:focus-visible,
+.manage-color-choice[aria-pressed="true"] {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.07);
+  color: #F2F2F4;
+}
+
+.manage-empty {
+  margin: 12px 6px;
+  color: #A0A0A9;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.settings-body {
+  gap: 7px;
+}
+
+.panel.sheet-open > :is(.header, .accounts, .glows) {
+  visibility: hidden;
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: radial-gradient(ellipse 130px 30px at 0 65%, rgba(255, 255, 255, 0.055), transparent);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.set-row:hover,
+.set-row:focus-within {
+  border-color: rgba(255, 255, 255, 0.19);
+  background-color: rgba(255, 255, 255, 0.035);
+}
+
+.set-toggle input {
+  appearance: none;
+  position: relative;
+  width: 30px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.set-toggle input::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #909099;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.set-toggle input:checked {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.set-toggle input:checked::before {
+  transform: translateX(14px);
+  background: #EEE;
+}
+
+.set-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+}
+
+.set-label {
+  display: block;
+  font-size: 12px;
+  color: #E1E1E4;
+}
+
+.set-sub {
+  display: block;
+  font-size: 10px;
+  color: #A0A0A9;
+}
+
+.set-input {
+  width: 100%;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.035);
+  color: #EDEDED;
+  font-family: 'Geist Mono', monospace;
+  font-size: 10.5px;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.set-input:focus {
+  border-color: rgba(255, 255, 255, 0.26);
+}
+
+.set-hotkey-row {
+  display: flex;
+  gap: 6px;
+}
+
+.set-hotkey-row .set-input {
+  min-width: 0;
+}
+
+.set-release-row {
+  flex: none;
+  cursor: default;
+}
+
+.set-release-row select {
+  width: auto;
+  min-width: 105px;
+  color-scheme: dark;
+}
+
+.set-release-row button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.set-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+  padding: 7px 5px 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.065);
+}
+
+.btn-primary,
+.btn-ghost,
+.btn-danger {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: radial-gradient(ellipse at 45% 100%, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+  color: #F2F2F4;
+  font-weight: 500;
+}
+
+.btn-primary:hover,
+.btn-ghost:hover,
+.btn-danger:hover,
+.set-actions button:focus-visible {
+  border-color: rgba(255, 255, 255, 0.20);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: #D7D7DD;
+}
+
+.btn-danger {
+  margin-left: auto;
+  background: transparent;
+  color: #E88C85;
+}
+
+.toast {
+  --glass-radius: 14px;
+  --glass-frost-depth: 10px;
+  --glass-filter: url(#toast-liquid-glass);
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: calc(100% - var(--toast-lane-height) + 8px);
+  max-height: calc(var(--toast-lane-height) - 9px);
+  background-color: rgba(9, 9, 12, 0.58);
+  color: #EDEDED;
+  font-size: 11.5px;
+  line-height: 1.35;
+  text-align: center;
+  z-index: 40;
+  animation: rise 0.16s ease-out both;
+  pointer-events: none;
+}
+
+.toast-message {
+  margin: 7px 11px;
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.toast .liquid-backdrop-img {
+  bottom: auto;
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+@keyframes wave {
+  to {
+    transform: translateX(-24px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

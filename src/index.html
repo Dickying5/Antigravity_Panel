@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity</title>
+  <link rel="stylesheet" href="./fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Hidden SVG Optical Engine: Snell's Law SDF Bezel Displacement + RGB Chromatic Dispersion -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <filter
+        id="apple-liquid-glass"
+        x="-8%"
+        y="-8%"
+        width="116%"
+        height="116%"
+        filterUnits="objectBoundingBox"
+        primitiveUnits="userSpaceOnUse"
+        color-interpolation-filters="sRGB"
+      >
+        <feImage
+          x="0"
+          y="0"
+          width="360"
+          height="260"
+          preserveAspectRatio="none"
+          result="dispMap"
+        />
+
+        <!-- Crisp prismatic chromatic dispersion directly on unblurred SourceGraphic -->
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="dispMap"
+          scale="42"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="dispR"
+        />
+        <feColorMatrix
+          in="dispR"
+          type="matrix"
+          values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"
+          result="chR"
+        />
+
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="dispMap"
+          scale="34"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="dispG"
+        />
+        <feColorMatrix
+          in="dispG"
+          type="matrix"
+          values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"
+          result="chG"
+        />
+
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="dispMap"
+          scale="26"
+          xChannelSelector="R"
+          yChannelSelector="G"
+          result="dispB"
+        />
+        <feColorMatrix
+          in="dispB"
+          type="matrix"
+          values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"
+          result="chB"
+        />
+
+        <feBlend in="chR" in2="chG" mode="screen" result="rg" />
+        <feBlend in="rg" in2="chB" mode="screen" result="rgb" />
+        <feColorMatrix in="rgb" type="saturate" values="1.55" />
+      </filter>
+    </defs>
+  </svg>
+
+  <template id="glassLayers">
+    <div class="liquid-refract-layer" aria-hidden="true">
+      <canvas class="liquid-backdrop-img" width="0" height="0" aria-hidden="true"></canvas>
+    </div>
+    <div class="liquid-tint-rim" aria-hidden="true"></div>
+    <div class="liquid-core-frost" aria-hidden="true"></div>
+  </template>
+
+  <div id="stage" class="stage">
+    <div id="toast" class="toast glass-surface" role="status" aria-live="polite" hidden>
+      <span id="toastMessage" class="toast-message"></span>
+    </div>
+    <main id="panel" class="panel glass-surface" aria-label="Antigravity account panel">
+
+      <!-- Layer -1: Board-level selection glows (one per card) -->
+      <div id="glows" class="glows" aria-hidden="true"><span class="board-glow"></span></div>
+
+      <!-- Header (40px) -->
+      <header class="header" lang="en" data-tauri-drag-region title="Drag to another screen or along the taskbar">
+        <span class="header-glow-center" aria-hidden="true"></span>
+        <span class="header-glow-right" aria-hidden="true"></span>
+        <div class="brand" data-tauri-drag-region>
+          <img
+            class="brand-logo"
+            data-tauri-drag-region
+            src="./assets/antigravity.png"
+            width="22"
+            height="22"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          />
+          <h1 class="brand-title" data-tauri-drag-region>Antigravity</h1>
+        </div>
+        <button id="moreBtn" class="ib" type="button" aria-label="More" aria-expanded="false" aria-haspopup="menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.7"></circle>
+            <circle cx="12" cy="12" r="1.7"></circle>
+            <circle cx="19" cy="12" r="1.7"></circle>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Up to three full rows, then scroll within the fixed viewport. -->
+      <section id="accounts" class="accounts" lang="en" role="list" aria-label="Accounts"></section>
+
+      <!-- Manage Accounts Sheet -->
+      <section id="manageSheet" class="sheet" aria-label="Manage accounts" hidden>
+        <div class="sheet-head">
+          <span class="sheet-title">Manage accounts</span>
+          <button id="manageClose" class="sheet-close" type="button" aria-label="Close">Done</button>
+        </div>
+        <div class="manage-top-actions">
+          <button id="addCurrentBtn" class="add-account-bar" type="button">
+            + Capture current login
+          </button>
+          <button id="reloginBtn" class="relogin-bar" type="button" title="Close Antigravity, clear active credential, and open fresh login">
+            Sign out &amp; Re-login
+          </button>
+        </div>
+        <div id="manageBody" class="sheet-body manage-list" aria-label="Saved accounts"></div>
+      </section>
+
+      <!-- Settings Sheet -->
+      <section id="settingsSheet" class="sheet" aria-label="Settings" hidden>
+        <div class="sheet-head">
+          <span class="sheet-title">Settings</span>
+          <button id="settingsClose" class="sheet-close" type="button" aria-label="Close">Done</button>
+        </div>
+        <div class="sheet-body settings-body">
+          <label class="set-row set-toggle">
+            <span>
+              <span class="set-label">Launch at Windows startup</span>
+              <span class="set-sub">Starts silently in tray</span>
+            </span>
+            <input id="setAutostart" type="checkbox" />
+          </label>
+
+          <label class="set-row set-toggle">
+            <span>
+              <span class="set-label">Pin panel</span>
+              <span class="set-sub">Stays open when unfocused · Higher graphics usage</span>
+            </span>
+            <input id="setPanelPinned" type="checkbox" />
+          </label>
+
+          <label class="set-row set-toggle">
+            <span>
+              <span class="set-label">Auto-sync quotas</span>
+              <span class="set-sub">Quietly syncs via CLI when the panel opens and after chats</span>
+            </span>
+            <input id="setAutoRefresh" type="checkbox" />
+          </label>
+
+          <label class="set-field">
+            <span class="set-label">Antigravity executable</span>
+            <input id="setExePath" class="set-input" type="text" placeholder="Auto-detected Antigravity.exe" />
+          </label>
+
+          <div class="set-field">
+            <label class="set-label" for="setHotkey">Global panel shortcut</label>
+            <div class="set-hotkey-row">
+              <input id="setHotkey" class="set-input" type="text" placeholder="Alt+A"
+                     maxlength="40" spellcheck="false" autocomplete="off" />
+              <button id="setHotkeyBtn" class="btn-ghost" type="button">Apply</button>
+            </div>
+          </div>
+
+          <div class="set-row set-release-row">
+            <label class="set-label" for="setLanguage">Language</label>
+            <select id="setLanguage" class="set-input">
+              <option value="en">English</option>
+              <option value="zh-CN">简体中文</option>
+            </select>
+          </div>
+
+          <div class="set-row set-release-row">
+            <span>
+              <span class="set-label">Software update</span>
+              <span id="updateStatus" class="set-sub" aria-live="polite"></span>
+            </span>
+            <button id="checkUpdateBtn" class="btn-ghost" type="button">Check for updates</button>
+          </div>
+
+          <div class="set-actions">
+            <button id="setSaveBtn" class="btn-primary" type="button">Save</button>
+            <button id="setShortcutBtn" class="btn-ghost" type="button">Desktop shortcut</button>
+            <button id="setQuitBtn" class="btn-danger" type="button">Quit</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+    <!-- "⋯" Popover Menu -->
+    <div id="menu" class="menu glass-surface" role="menu" lang="en" hidden>
+      <button id="menuRefresh" class="mi" role="menuitem" type="button">Refresh quotas</button>
+      <button id="menuManage" class="mi" role="menuitem" type="button">Manage accounts…</button>
+      <button id="menuRestart" class="mi mi-toggle" role="menuitemcheckbox" aria-checked="true" type="button">
+        <span>Restart on switch</span>
+        <span id="menuRestartVal" class="mi-val">ON</span>
+      </button>
+      <div class="menu-divider" role="separator"></div>
+      <button id="menuSettings" class="mi" role="menuitem" type="button">Settings…</button>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

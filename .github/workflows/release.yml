@@ -1,0 +1,46 @@
+name: Windows release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      ANTIGRAVITY_PANEL_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Check tag and install dependencies
+        shell: pwsh
+        run: |
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_EVENT_NAME -eq 'push' -and ($env:GITHUB_REF_NAME -cne "v$version" -or $version -notmatch '^\d+\.\d+\.\d+$')) {
+            throw 'Use a stable tag that matches the app version.'
+          }
+          rustup target add x86_64-pc-windows-msvc
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm ci --include=dev
+      - name: Test
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml --lib
+      - name: Build the bilingual installer
+        run: npm run build:installer
+      - name: Create draft for manual release
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view $env:GITHUB_REF_NAME --json isDraft *> $null
+          if ($LASTEXITCODE -eq 0) { Write-Host 'Release already exists; it was not modified.'; exit 0 }
+          gh release create $env:GITHUB_REF_NAME dist/Antigravity_Panel_Setup.exe dist/SHA256SUMS.txt --verify-tag --draft --generate-notes

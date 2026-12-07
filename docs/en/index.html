@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity Panel · Switch Antigravity accounts from the tray</title>
+<meta name="description" content="An open-source Windows tray app: save your Antigravity accounts, switch in one click and keep an eye on quota. Unofficial, MIT licensed.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="canonical" href="https://dickying5.github.io/Antigravity_Panel/en/">
+<link rel="alternate" hreflang="zh-CN" href="https://dickying5.github.io/Antigravity_Panel/">
+<link rel="alternate" hreflang="en" href="https://dickying5.github.io/Antigravity_Panel/en/">
+<link rel="alternate" hreflang="x-default" href="https://dickying5.github.io/Antigravity_Panel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Antigravity Panel · Switch Antigravity accounts in one click">
+<meta property="og:description" content="An open-source Windows tray app: save accounts, switch in one click, see quota at a glance.">
+<meta property="og:url" content="https://dickying5.github.io/Antigravity_Panel/en/">
+<meta property="og:image" content="https://dickying5.github.io/Antigravity_Panel/site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../playground/assets/antigravity.png" type="image/png">
+<link rel="preload" href="../site/fonts/Geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site/site.css?v=7">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="./" aria-label="Antigravity Panel home"><img src="../playground/assets/antigravity.png" alt="" width="24" height="24">Antigravity Panel</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#demo">Walkthrough</a>
+      <a href="#download">Download</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="gh" href="https://github.com/Dickying5/Antigravity_Panel"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+      <a class="lang" href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Opening: the film's end card (particles, mark, wordmark) with the download -->
+  <section class="intro">
+    <canvas class="intro-fx" aria-hidden="true"></canvas>
+    <div class="intro-in">
+      <div class="intro-mark" aria-hidden="true"><span class="mark"></span></div>
+      <h1 class="intro-title"><span class="sh" aria-hidden="true">Antigravity <span class="pn">Panel</span></span><span class="gl" aria-hidden="true">Antigravity <span class="pn">Panel</span></span><span class="tx">Antigravity <span class="pn">Panel</span></span></h1>
+      <div class="cta intro-cta">
+        <a class="btn btn-primary" href="https://github.com/Dickying5/Antigravity_Panel/releases/latest/download/Antigravity_Panel_Setup.exe">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.2H3V5.1Zm8.4-1.2L21 2.5v8.7h-9.6V3.9ZM3 12.8h7.4V20L3 18.9v-6.1Zm8.4 0H21v8.7l-9.6-1.4v-7.3Z"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Dickying5/Antigravity_Panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></svg>
+          Star on GitHub
+        </a>
+      </div>
+      <p class="intro-meta">Windows 10 / 11 · x64 · Free · MIT licensed</p>
+    </div>
+    <a class="intro-next" href="#intro-next" aria-label="Scroll to see more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+  </section>
+
+  <!-- Hero: the promise on the left, the live panel on the right -->
+  <section class="hero" id="intro-next">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill rv"><b>OPEN SOURCE</b>Windows tray app · MIT</span>
+        <h2 class="hero-title rv d1">Switch Antigravity accounts <span class="em">in one click</span></h2>
+        <p class="lede rv d2">Save the accounts you use and switch valid sessions from the tray. Check the active account's quota as you go.</p>
+        <ul class="points rv d2">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg><span><b>One-click switching</b>Saved accounts sit in one list; click to switch</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 8h10M4 16h6"/><path d="M17 8h3M13 16h7" opacity=".35"/></svg><span><b>Quota at a glance</b>5-hour and weekly quota side by side, colour-coded as they run low</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.6"/></svg><span><b>Stays on your PC</b>Sign-in snapshots are encrypted with Windows DPAPI</span></li>
+        </ul>
+        <div class="cta-meta rv d3">
+          <span class="keys">Press <kbd class="key">Alt</kbd>+<kbd class="key">A</kbd> anytime</span>
+        </div>
+      </div>
+      <div class="hero-demo rv d2" id="try">
+        <iframe class="hero-frame" title="Playground: the Antigravity Panel" src="../playground/?lang=en&amp;embed=1"></iframe>
+        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>The demo uses fictional accounts only. It never touches your sign-in, quota or local data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="sec" id="features">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="label">Features</span>
+        <h2>One tray panel for every Antigravity account</h2>
+        <p>It lives in the bottom-right corner. Press the hotkey when you need it; it tucks away when you're done.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card wide rv">
+          <div class="vis" aria-hidden="true">
+            <div class="rows">
+              <div class="row"><i style="--av:linear-gradient(160deg,#3a3326,#a88a4a)"></i>Studio<small>5H 86%</small></div>
+              <div class="row on"><i style="--av:linear-gradient(160deg,#1c2440,#5b8cff)"></i>Workbench<small>CURRENT</small></div>
+              <div class="row"><i style="--av:linear-gradient(160deg,#1d2b24,#4f9a73)"></i>Research<small>5H 100%</small></div>
+            </div>
+            <svg class="cursor" viewBox="0 0 20 28"><path d="M2 2v20.5l5.2-4.9 3.6 8 3.3-1.4-3.5-7.9h7.2z" fill="#fff" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/></svg>
+          </div>
+          <h3>One-click switching</h3>
+          <p>Choose a saved account from the list. If its session has expired, sign in again in Antigravity.</p>
+        </article>
+
+        <article class="card wide rv d1">
+          <div class="vis" aria-hidden="true">
+            <div class="big-keys"><kbd class="key">Alt</kbd>+<kbd class="key hot">A</kbd></div>
+          </div>
+          <h3>Alt + A, always at hand</h3>
+          <p>The hotkey opens the panel; press it again to hide it. Change the combination to whatever suits you.</p>
+        </article>
+
+        <article class="card rv">
+          <div class="vis" aria-hidden="true">
+            <div class="bars">
+              <div class="bar"><span>5H</span><u><b style="--p:27%;--c:#ffd34f"></b></u><span style="--c:#ffd34f">27%</span></div>
+              <div class="bar"><span>WEEK</span><u><b style="--p:55%;--c:#e8e8ec"></b></u><span style="--c:#e8e8ec">55%</span></div>
+              <div class="bar"><span>5H</span><u><b style="--p:8%;--c:#ff6a4d"></b></u><span style="--c:#ff6a4d">8%</span></div>
+            </div>
+          </div>
+          <h3>Quota at a glance</h3>
+          <p>Each account's 5-hour and weekly quotas side by side, turning yellow, then red, as they run low.</p>
+        </article>
+
+        <article class="card rv d1">
+          <div class="vis" aria-hidden="true">
+            <div class="menu">
+              <div class="hl">Refresh quotas <span class="spin"></span></div>
+              <div>Manage accounts…</div>
+              <div>Restart on switch <em>ON</em></div>
+              <hr>
+              <div>Settings…</div>
+            </div>
+          </div>
+          <h3>Quotas stay current</h3>
+          <p>Sync quotas automatically after chats or on demand via the official CLI, matched strictly by verified email.</p>
+        </article>
+
+        <article class="card rv d2">
+          <div class="vis" aria-hidden="true">
+            <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5.5c0 4.3 3 7.9 7 9.5 4-1.6 7-5.2 7-9.5V6l-7-3Z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.6"/></svg></div>
+          </div>
+          <h3>Local credential storage</h3>
+          <p>Saved login snapshots stay on your device and are protected by Windows DPAPI.</p>
+        </article>
+
+        <article class="card full rv">
+          <div class="vis" aria-hidden="true">
+            <div class="status"><span class="chip" style="--c:#6e6e78">Panel closed</span><span class="chip" style="--c:#6e6e78">Rendering stopped</span><span class="chip">In the tray</span></div>
+            <div class="tray">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m4 10 4-4 4 4"/></svg>
+              <span class="me"><img src="../playground/assets/antigravity.png" alt=""></span>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2.5 6.5a8 8 0 0 1 11 0M4.6 8.8a5 5 0 0 1 6.8 0M7 11.1a1.6 1.6 0 0 1 2 0"/></svg>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2.5 6h2.5l3.5-3v10L5 10H2.5z"/></svg>
+              <time>9:40 PM<br>12/5/2026</time>
+            </div>
+          </div>
+          <div class="txt">
+            <h3>Quiet in the tray</h3>
+            <p>Built in Rust. Closing the panel releases WebView2 and leaves the tray app running. Start with Windows is optional.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Walkthrough -->
+  <section class="sec" id="demo">
+    <div class="wrap">
+      <div class="demo-bar rv">
+        <div class="sec-head">
+          <span class="label">Walkthrough</span>
+          <h2>The whole flow in 90 seconds</h2>
+          <p>Click the film to pause or resume. It replays when it ends.</p>
+        </div>
+        <a class="open" href="../showcase/index-en.html" target="_blank" rel="noopener">Open in a new tab ↗</a>
+      </div>
+      <iframe class="film rv" title="Walkthrough" src="../showcase/index-en.html?embed=1" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="get" id="download">
+    <div class="wrap">
+      <img class="get-logo rv" src="../playground/assets/antigravity.png" alt="" width="88" height="88">
+      <div class="sec-head center rv d1">
+        <h2>Install it. Switch <span class="em">from the tray</span>.</h2>
+      </div>
+      <div class="plats">
+        <article class="plat rv">
+          <div class="plat-h"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.1 10.4 4v7.2H3V5.1Zm8.4-1.2L21 2.5v8.7h-9.6V3.9ZM3 12.8h7.4V20L3 18.9v-6.1Zm8.4 0H21v8.7l-9.6-1.4v-7.3Z"/></svg>Windows</div>
+          <p>Windows 10 / 11 · x64 · Installer</p>
+          <a class="btn btn-primary" href="https://github.com/Dickying5/Antigravity_Panel/releases/latest/download/Antigravity_Panel_Setup.exe">Download installer <span aria-hidden="true">↓</span></a>
+        </article>
+        <article class="plat soon rv d1">
+          <div class="plat-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2.5 19h19"/></svg>macOS</div>
+          <p>No build available yet</p>
+          <button class="btn" type="button" disabled>Coming soon</button>
+        </article>
+      </div>
+      <div class="get-links rv">
+        <a href="https://github.com/Dickying5/Antigravity_Panel/releases/latest">Release notes ↗</a>
+        <a href="https://github.com/Dickying5/Antigravity_Panel">Source code ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="./"><img src="../playground/assets/antigravity.png" alt="" width="20" height="20">Antigravity Panel</a>
+    <span>Unofficial · not affiliated with Google · MIT licensed</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/Dickying5/Antigravity_Panel">GitHub</a>
+      <a href="https://github.com/Dickying5/Antigravity_Panel/releases/latest">Release notes</a>
+      <a href="../" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="../site/site.js?v=7" defer></script>
+</body>
+</html>
